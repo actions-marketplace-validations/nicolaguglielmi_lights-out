@@ -11,6 +11,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# core/tests/test_entrypoint_attach_dir.py makes and removes a test-<hex> directory
+# in /tmp/lights-out/attached, which in the gates image is this checkout; a
+# copy of ROOT made meanwhile must skip it, or the copy races its removal.
+TRANSIENT = "test-" + "[0-9a-f]" * 32
 
 
 def _read_calls(log_path: Path) -> list[list[str]]:
@@ -68,7 +72,7 @@ class MakefileAndGoWiringTest(unittest.TestCase):
         shutil.copytree(
             ROOT,
             self.ws,
-            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", ".claude", "__pycache__"),
+            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", ".claude", "__pycache__", TRANSIENT),
         )
         subprocess.run(["git", "-C", str(self.ws), "init", "-q"], check=True)
         subprocess.run(["git", "-C", str(self.ws), "-c", "user.name=t", "-c", "user.email=t@invalid", "add", "-A"], check=True)

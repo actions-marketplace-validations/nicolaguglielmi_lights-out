@@ -16,6 +16,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# core/tests/test_entrypoint_attach_dir.py makes and removes a test-<hex> directory
+# in /tmp/lights-out/attached, which in the gates image is this checkout; a
+# copy of ROOT made meanwhile must skip it, or the copy races its removal.
+TRANSIENT = "test-" + "[0-9a-f]" * 32
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -95,7 +99,7 @@ class StartPlanEndToEndWiringTests(unittest.TestCase):
         shutil.copytree(
             ROOT,
             self.ws,
-            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", "__pycache__"),
+            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", "__pycache__", TRANSIENT),
         )
         _git(self.ws, "init", "-q")
         _git(self.ws, "add", "-A")
@@ -410,7 +414,7 @@ class WrapperEngineGatesWorkloadE2ETests(unittest.TestCase):
         shutil.copytree(
             ROOT,
             self.img_root,
-            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", "__pycache__"),
+            ignore=shutil.ignore_patterns(".git", ".crew", ".attached", ".gates-out", "__pycache__", TRANSIENT),
         )
         (self.img_root / ".crew").mkdir(exist_ok=True)
         self.plat = self.tmp / "out" / "platform"
