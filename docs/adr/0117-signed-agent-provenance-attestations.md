@@ -1,6 +1,7 @@
 # ADR 0117 — Signed agent provenance attestations (SLSA v1.0 / in-toto)
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M77 (Signed Agent Provenance Attestations)
 - Builds on: ADR 0019 (tower document and audit chain), ADR 0025 (cosign key pair and artefact signing), ADR 0047 (agent run metadata and release log), ADR 0081 (evidence pack per release), ADR 0083 (spend ledger), ADR 0115 (decision-record lifecycle)

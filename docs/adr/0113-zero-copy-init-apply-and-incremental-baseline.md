@@ -1,6 +1,7 @@
 # ADR 0113 — Zero-copy `init --apply` and incremental legacy mutation baseline
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M73
 - Extends: [ADR 0042](0042-gates-anywhere-init-and-the-toolchain-contract.md) §6 (`init`), [ADR 0015](0015-pr-gates-at-m4.md) §3 (`MUTATION_LINES`), [ADR 0037](0037-the-workload-is-a-repository-not-a-directory.md) §1, [ADR 0110](0110-stateful-monorepo-rust-java-and-js-managers.md)

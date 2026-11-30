@@ -1,6 +1,7 @@
 # ADR 0124 — Modular Console Source Build and SSE Real-Time Event Streaming (`/v1/events`)
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M84
 - Amends: ADR 0047 §3–§5 (adds read-only `GET /v1/events` SSE notification route alongside `GET /v1/logbook.json` and `GET /v1/console.json`); ADR 0059 §1 (progressively triggers immediate conditional `ETag` fetches on SSE `logbook` events in live mode while preserving the 2 s `If-None-Match` poll fallback and zero SSE activity in snapshot mode)

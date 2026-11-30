@@ -1,6 +1,7 @@
 # ADR 0114 — Interactive Terminal Cockpit TUI (`core/tui.py` and `core/tui.sh`)
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M74
 - Amends: ADR 0047 §6 (adds a read-only terminal consumer of the versioned logbook alongside `console/` and `core/network.py`)

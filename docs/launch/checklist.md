@@ -349,7 +349,7 @@ the shipped artifacts gain fixes, no command or flag.
 - [ ] **The three drafts `v0.8.1` published to the Marketplace** (owner,
   passkey).
 
-### Release 0.9.0 (prepared 2026-11-25)
+### Release 0.9.0 (published 2026-11-26)
 
 `M65`–`M97` on top of 0.8.1: verification from the proxy, one install
 (ADR 0099), the plane half drafted by init, more stacks, the unified CLI,
@@ -367,11 +367,30 @@ are not done.
   `pyproject.toml`, the three plugin manifests, Actions, CI surfaces,
   `site/index.html`, active docs at `0.9.0`, and prose in
   `docs/releases/v0.9.0.md`.
-- [ ] **On `main` through green workflows** (package, self, stranger,
+- [x] **On `main` through green workflows** (package, self, stranger,
   podman, ci, site), then **a dry run** of `package.yml`
   (`workflow_dispatch`, `dry_run`), then **tag `v0.9.0`** (owner's act) to
   publish both signed images, `lights-out-gates` `0.9.0` on PyPI, synced
   Actions, wiki, and Marketplace drafts.
+
+### Release 1.0.0 (prepared 2026-11-30)
+
+0.9.0 plus the live Anthropic L1 evals (record.yml run 46412534188) and the
+live GCP conformance (cloud-conformance.yml run 45873384128), `self` green
+again on a self-hosted runner (ADR 0074, amendment 2026-11-28), and the
+eight remaining `proposed` ADRs accepted. Cut by the owner on 2026-11-30
+with OpenAI, Z.ai and the GitHub end-to-end not done (ADR 0139, amendment
+2026-11-30).
+
+- [x] **The release commit**: wrapper `lights-out` (`version=1.0.0`),
+  `pyproject.toml`, the three plugin manifests, Actions, CI surfaces,
+  `site/index.html`, active docs at `1.0.0`, and prose in
+  `docs/releases/v1.0.0.md`.
+- [ ] **On `main` through green workflows** (package, self, stranger,
+  podman, ci, site), then **a dry run** of `package.yml`
+  (`workflow_dispatch`, `dry_run`), then **tag `v1.0.0`** to publish both
+  signed images, `lights-out-gates` `1.0.0` on PyPI, synced Actions, wiki,
+  and Marketplace drafts.
 
 ### The Python package on PyPI (M35)
 

@@ -1390,6 +1390,8 @@ Oggi il wrapper si installa con un `curl` e il light tier con `uv tool install l
 - **Riconciliazione delle ADR e note di rilascio (`M97`, [ADR 0139](adr/0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md)):** riconciliate le `108` ADR `0001`–`0111` (`105` accepted, `2` superseded, `1` experimental) e scritte le [note di rilascio `v1.0.0`](releases/v1.0.0.md).
 - **Preparazione (poi ricondotta a `0.9.0`):** versione allineata in `lights-out`, `pyproject.toml`, Action, plugin, superfici CI, `site/index.html` e documenti attivi. Restano all'owner: il tag `v1.0.0`, il credito Anthropic, le chiavi OpenAI/Z.ai per M24 (`not_run` in `docs/scoreboard/m24-tenacity.json`), l'E2E GitHub di M21 e la conformità cloud OIDC dal vivo.
 *Stato 2026-11-25, sera:* l'owner sceglie di pubblicare `M65`–`M97` come `0.9.0`, non `1.0.0`: le prove dal vivo (Anthropic, OpenAI, Z.ai, end-to-end su GitHub, conformance cloud) non sono fatte. La `1.0.0` aspetta quelle. Note in `docs/releases/v0.9.0.md`.
+*Stato 2026-11-26:* `v0.9.0` pubblicata (package.yml run 45796655433).
+*Stato 2026-11-30:* l'owner taglia la `1.0.0` perché gli serve pubblicarla. Fatte dal vivo: la conformance cloud su GCP (run 45873384128) e le eval L1 Anthropic (run 46412534188, `GO: record-evals`). Restano aperte e dichiarate: OpenAI e Z.ai (nessuna chiave) e l'end-to-end su GitHub. `self` è di nuovo verde su `main` grazie a un runner self-hosted (ADR 0074, emendamento 2026-11-28). Le otto ADR ancora `proposed` sono `accepted` (ADR 0139, emendamento 2026-11-30). Note in `docs/releases/v1.0.0.md`.
 
 ### Dopo
 

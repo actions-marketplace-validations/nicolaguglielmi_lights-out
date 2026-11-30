@@ -1,6 +1,7 @@
 # ADR 0118 — Greenfield `0→1` App Builder (`genesis`)
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M78
 - Builds on: ADR 0042 (init and workload contract), ADR 0052 (shell boundary), ADR 0055 (ticket spec gate), ADR 0061 (light-tier gates), ADR 0090 (intake interview), ADR 0100 (plane half draft), ADR 0102 (polyglot stacks), ADR 0110 (workspace and container plane), ADR 0113 (zero-copy `init --apply` and incremental baseline), ADR 0115 (autonomous ADR lifecycle)

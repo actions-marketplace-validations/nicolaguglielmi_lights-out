@@ -1,6 +1,7 @@
 # ADR 0127 — Cryptographic OIDC/JWT Verification and 4-Tier Console RBAC
 
-- Status: proposed
+- Status: accepted
+- Note (2026-11-30): accepted at the 1.0.0 reconciliation left open by [ADR 0139](0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md) §2; what it decides is on `main`.
 - Date: 2026-11-24
 - Milestone: M87
 - Amends: ADR 0047 §5 (`CONSOLE_AUTH=proxy` gains opt-in cryptographic JWT verification and 4-tier RBAC while preserving legacy header-only behavior when unset); ADR 0057 §10 (`gates/production-readiness.sh` validates issuer, audience, key source, and SSRF-safe JWKS URL when JWT/RBAC settings are active); ADR 0111 §5 (`deploy/proxy/` recipes forward signed JWT assertions alongside identity headers)
