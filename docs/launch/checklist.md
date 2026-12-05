@@ -373,7 +373,7 @@ are not done.
   publish both signed images, `lights-out-gates` `0.9.0` on PyPI, synced
   Actions, wiki, and Marketplace drafts.
 
-### Release 1.0.0 (prepared 2026-11-30)
+### Release 1.0.0 (published 2026-11-30)
 
 0.9.0 plus the live Anthropic L1 evals (record.yml run 46412534188) and the
 live GCP conformance (cloud-conformance.yml run 45873384128), `self` green
@@ -386,7 +386,7 @@ with OpenAI, Z.ai and the GitHub end-to-end not done (ADR 0139, amendment
   `pyproject.toml`, the three plugin manifests, Actions, CI surfaces,
   `site/index.html`, active docs at `1.0.0`, and prose in
   `docs/releases/v1.0.0.md`.
-- [ ] **On `main` through green workflows** (package, self, stranger,
+- [x] **On `main` through green workflows** (package, self, stranger,
   podman, ci, site), then **a dry run** of `package.yml`
   (`workflow_dispatch`, `dry_run`), then **tag `v1.0.0`** to publish both
   signed images, `lights-out-gates` `1.0.0` on PyPI, synced Actions, wiki,

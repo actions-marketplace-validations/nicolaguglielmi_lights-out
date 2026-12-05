@@ -113,13 +113,12 @@ wins when the two disagree. Decisions behind each step are in
 | M96 | Read-only multi-repo portfolio (`core/portfolio.py`, `./go portfolio`, `lights-out/portfolio/1.0`) and the frozen `v1.0` workload contract (`core/contract_spec.py`, `ci/contract-v1.sh`, the 58th `make ci` check) ([ADR 0138](docs/adr/0138-portfolio-federation-hook-and-contract-v1.md)) |
 | M97 | ADR lifecycle reconciliation over `ADR 0001`–`0111` and the release notes ([ADR 0139](docs/adr/0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md)) |
 | 0.9.0 | Published 2026-11-26 by the tag `v0.9.0`: `M65`–`M97`, `58` `make ci` checks; [release notes](docs/releases/v0.9.0.md) |
-| 1.0.0 | Prepared on `main` for the owner's `v1.0.0` tag: the live Anthropic L1 evals and the live GCP conformance, `self` green again on a self-hosted runner (ADR 0074, amendment 2026-11-28), the eight remaining `proposed` ADRs accepted; OpenAI, Z.ai and the GitHub end-to-end not done ([ADR 0139](docs/adr/0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md), amendment 2026-11-30); [release notes](docs/releases/v1.0.0.md) |
+| 1.0.0 | Published 2026-11-30 by the tag `v1.0.0`: the live Anthropic L1 evals and the live GCP conformance, `self` green again on a self-hosted runner (ADR 0074, amendment 2026-11-28), the eight remaining `proposed` ADRs accepted; OpenAI, Z.ai and the GitHub end-to-end not done ([ADR 0139](docs/adr/0139-v1-0-0-contract-and-adr-lifecycle-reconciliation.md), amendment 2026-11-30); [release notes](docs/releases/v1.0.0.md) |
 
 ## Next
 
 The third arc (plan §16), `M72`–`M89`, `M37`, `M38`, `M90` and `M91`–`M97` are built and verified in Podman. What remains needs the owner's accounts, keys, credit or hands ([live-validation-2026-11-25.md](docs/plans/live-validation-2026-11-25.md), [live-validation-0.9.0.md](docs/plans/live-validation-0.9.0.md)):
 
-- **Tag `v1.0.0`.** `version=1.0.0` is prepared on `main` and stays untagged until the owner tags it, which publishes the signed images, `lights-out-gates` `1.0.0` on PyPI and the Marketplace Action repositories.
 - **OpenAI and Z.ai keys for M24.** `openai` (`codex`) and `zai` remain `not_run` in `docs/scoreboard/m24-tenacity.json` until executed with owner keys.
 - **GitHub M21 end-to-end.** The L1 end-to-end on GitHub, the full tower on GitLab and on a real Jenkins controller.
 - **Live cloud OIDC conformance beyond GCP.** GCP ran on 2026-11-26 (cloud-conformance.yml run 45873384128: Firestore, and Pub/Sub without the redelivery case, which needs `CONFORMANCE_ACK_DEADLINE`). Still open: the AWS and Azure legs against the owner's identities, and live remote OIDC proxy validation behind `deploy/proxy/`.
