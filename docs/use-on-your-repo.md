@@ -30,8 +30,9 @@ The plane half (section 2) adds the services, the canary and the rollback.
 | An adapter outside the repository, admitted by the hash of its tree and a conformance GO (ADR 0058, ADR 0104) | Proven for `STATE_STORE`, `DELIVERY` and `CODE_HOST` by `ci/outside.sh` in `./go ci`. Four cloud Delivery plugins (`plugins/cloud/`) are contract-tested locally against stateful stub CLIs (`ci/tests/test_cloud_plugins.py`), not yet run against live cloud accounts. Not proven: `EVENT_BUS`; `AGENT_HARNESS` is refused |
 | Jenkins as a surface: the line posted as `lights-out/jenkins` | Proven with Jenkinsfile Runner by `./go demo-jenkins`. Not proven on a real Jenkins controller |
 | A codebase that was not written for lights-out | **Tried once**, M24 on tenacity: ten small, low-risk tickets, one run per provider, merged 10 of 10 on Anthropic (`claude-code`) and 7 of 10 on Gemini (`gemini-cli`, three stopped at `TOKEN_BUDGET`). No review and no human gate ran; nothing was released ([the scoreboard](scoreboard/m24-tenacity.json)) |
+| The wrapper, from `init` to the automatic rollback, on eight open-source repositories (ADR 0142) | **Measured weekly**, on podman. First board, 2026-12-10: 1 of 8 reached the rollback, after an `init` that had failed; `init` passed on 1 of 8. [The board](scoreboard/real-repos.md) says where each one stops |
 
-Release flow on an attached repository ([ADR 0140](adr/0140-wrapper-canary-from-the-users-repo.md), M98, on a branch):
+Release flow on an attached repository ([ADR 0140](adr/0140-wrapper-canary-from-the-users-repo.md), M98, on main after 1.0.0):
 
 1. `lights-out up` on a good commit. It publishes that commit as the stable.
 2. Commit a change.
@@ -87,7 +88,9 @@ Known limits today, before you start:
   (`package-lock.json`), TypeScript (`tsconfig.json`), Go (`go.mod` +
   `go.sum`) ([ADR 0102](adr/0102-more-stacks-go-typescript-python-fallbacks.md))
   and seven more (`stacks/` lists them: dotnet, java, kotlin, php, ruby, rust,
-  swift), verified on 36 synthetic shapes verified by `./go corpus` ([ADR 0106](adr/0106-unknown-repository-corpus.md)).
+  swift), verified on 36 synthetic shapes by `./go corpus` ([ADR 0106](adr/0106-unknown-repository-corpus.md)).
+  Real repositories are harder: [the board](scoreboard/real-repos.md) shows
+  where eight of them stop.
   For any other layout it names what it looked for and stops.
 - **A `compose:` workload's worker stays on the workbench.** The dev-worker
   runs in an image of your own only when `TOOLCHAIN_IMAGE` names an image

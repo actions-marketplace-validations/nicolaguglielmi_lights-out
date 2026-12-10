@@ -1,0 +1,178 @@
+{
+  "schema": "lights-out/real-repos/1",
+  "scope": "How far lights-out gets on repositories its authors did not write, with no edit to its draft or to them. It measures lights-out's coverage, not the quality of these projects.",
+  "measured_at": "2026-12-10",
+  "run": "https://github.com/nicolaguglielmi/lights-out/actions/runs/48527862309",
+  "lights_out": {
+    "version": "1.0.0",
+    "commit": "97d80b268295024617ad11bc8aeab80b5bee4916",
+    "source": "build"
+  },
+  "control": {
+    "repository": "workloads/plain",
+    "commit": "",
+    "licence": "Apache-2.0",
+    "stack": "python",
+    "init": {
+      "result": "passed",
+      "line": ""
+    },
+    "outcome": "rolled-back",
+    "stage": null,
+    "line": "",
+    "port": 8000,
+    "seconds": {
+      "init": 20,
+      "up": 61,
+      "smoke": 2,
+      "bad-commit": 76,
+      "rollback": 2
+    }
+  },
+  "rows": [
+    {
+      "repository": "traefik/whoami",
+      "commit": "1ce75d01b6978863647da42557a707a479da3a51",
+      "licence": "Apache-2.0",
+      "stack": "go",
+      "init": {
+        "result": "passed",
+        "line": ""
+      },
+      "outcome": "stopped",
+      "stage": "up",
+      "line": "publish-zot: push lights-out-backend:sha-0167a200e06d75bdf7cbdf41769ab9303ab9ab3e failed",
+      "port": 80,
+      "seconds": {
+        "init": 47,
+        "up": 50
+      }
+    },
+    {
+      "repository": "stefanprodan/podinfo",
+      "commit": "1846c91c241ceee4f026ebfd90120ceff269f287",
+      "licence": "Apache-2.0",
+      "stack": "go",
+      "init": {
+        "result": "over-budget",
+        "line": "stopped after 1800 s, its budget"
+      },
+      "outcome": "stopped",
+      "stage": "up",
+      "line": "ready: envoy-canary backend tcp:8000 not ready after 180s",
+      "port": 8000,
+      "seconds": {
+        "init": 1801,
+        "up": 302
+      }
+    },
+    {
+      "repository": "mccutchen/go-httpbin",
+      "commit": "8b1bc1433750404fefd2a419cda3720d3088701b",
+      "licence": "MIT",
+      "stack": "go",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — go.mod found but no go.sum beside it: run `go mod tidy` and commit go.sum alongside go.mod"
+      },
+      "outcome": "stopped",
+      "stage": "init",
+      "line": "NO-GO: init — go.mod found but no go.sum beside it: run `go mod tidy` and commit go.sum alongside go.mod",
+      "port": null,
+      "seconds": {
+        "init": 2
+      }
+    },
+    {
+      "repository": "astral-sh/uv-docker-example",
+      "commit": "593da3bb16d207d5d08038e53c0d0d6f615512d5",
+      "licence": "MIT or Apache-2.0",
+      "stack": "python",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — in workbench: MUTATION_CMD could not be measured; the draft is in ~/.local/state/lights-out/uv-docker-example/.lights-out with MUTATION_BASELINE empty, see stderr"
+      },
+      "outcome": "rolled-back",
+      "stage": null,
+      "line": "",
+      "port": 8000,
+      "seconds": {
+        "init": 7,
+        "up": 53,
+        "smoke": 1,
+        "bad-commit": 72,
+        "rollback": 1
+      }
+    },
+    {
+      "repository": "pypiserver/pypiserver",
+      "commit": "066bc8b39ae9dd8890302f10e5e0c62b07489419",
+      "licence": "MIT and zlib",
+      "stack": "python",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — in workbench: MUTATION_CMD could not be measured; the draft is in ~/.local/state/lights-out/pypiserver/.lights-out with MUTATION_BASELINE empty, see stderr"
+      },
+      "outcome": "stopped",
+      "stage": "up",
+      "line": "ready: envoy-canary backend tcp:8000 not ready after 180s",
+      "port": 8000,
+      "seconds": {
+        "init": 6,
+        "up": 371
+      }
+    },
+    {
+      "repository": "psf/httpbin",
+      "commit": "f7b02ae1c6f760a26d08e0e080097e6c9b2cc923",
+      "licence": "MIT or ISC",
+      "stack": "python",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — pyproject.toml found but no uv.lock beside it: the deps gate scans a lockfile (docs/adr/0015 §5); run `uv lock` and commit it"
+      },
+      "outcome": "stopped",
+      "stage": "init",
+      "line": "NO-GO: init — pyproject.toml found but no uv.lock beside it: the deps gate scans a lockfile (docs/adr/0015 §5); run `uv lock` and commit it",
+      "port": null,
+      "seconds": {
+        "init": 2
+      }
+    },
+    {
+      "repository": "mendhak/docker-http-https-echo",
+      "commit": "184fd2ab87a9dfbac4d25f1260f6028df855aead",
+      "licence": "MIT",
+      "stack": "javascript",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — no javascript source directory found: looked for src/ and lib/ at the root"
+      },
+      "outcome": "stopped",
+      "stage": "init",
+      "line": "NO-GO: init — no javascript source directory found: looked for src/ and lib/ at the root",
+      "port": null,
+      "seconds": {
+        "init": 2
+      }
+    },
+    {
+      "repository": "swagger-api/swagger-petstore",
+      "commit": "5cb909fc7780bc708151bce0014939acba8b212a",
+      "licence": "Apache-2.0",
+      "stack": "java",
+      "init": {
+        "result": "stopped",
+        "line": "NO-GO: init — in docker.io/library/maven:3.9-eclipse-temurin-21: MUTATION_CMD could not be measured; the draft is in ~/.local/state/lights-out/swagger-petstore/.lights-out with MUTATION_BASELINE empty, see stderr"
+      },
+      "outcome": "stopped",
+      "stage": "up",
+      "line": "lights-out: compose up failed (see above). If a port is already taken: the plane publishes 8080, 3000, 5050, 8016, 9090 and 9901 on the host (8085 and 8086 too with the emulators); ./go up and ./go demo move a busy one by themselves (docs/adr/0093), and APP_PORT, CODE_HOST_PORT, METRICS_PORT, DELIV…",
+      "port": 8080,
+      "seconds": {
+        "init": 10,
+        "up": 11
+      }
+    }
+  ]
+}

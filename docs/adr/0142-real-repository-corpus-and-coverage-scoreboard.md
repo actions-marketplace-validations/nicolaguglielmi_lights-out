@@ -1,6 +1,6 @@
 # ADR 0142 — A corpus of real repositories, run weekly, and the board that says where each one stops
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-10
 - Milestone: M99
 - Builds on: [ADR 0140](0140-wrapper-canary-from-the-users-repo.md) (the wrapper's canary and its live job), [ADR 0100](0100-init-drafts-the-plane-half.md) (the drafted plane half), [ADR 0098](0098-verify-from-the-proxy.md) (the SLO read at the proxy), [ADR 0108](0108-start-plan-wiring-wrapper-engine-gates-and-promote-clarity.md) (`--engine`), [ADR 0106](0106-unknown-repository-corpus.md) (the synthetic corpus, unchanged), [ADR 0088](0088-the-provider-scoreboard.md) (a board's conventions, another subject)
@@ -110,8 +110,9 @@ A run that ended at the first failed `init` would therefore leave the plane unme
 - The committed board is as old as its last commit. It carries its date and run; the weekly result is in the run's summary.
 - **A row can change with timing, not with code.** On podman, `up` writes the `localhost:5050` entry that lets it push to the plane's registry, but a podman API service that has already read its registry configuration does not read it again before it exits, after about 5 s idle. `init --engine` on a toolchain image leaves that service running, so an `up` right after it can fail its push with an empty 500: whoami rolled back in run 48495690933 and stopped at `up` in runs 48513933640 and 48520596214, on the same pin. An experiment on a runner reproduced it (run 48527269583). It is a lights-out defect, so the row says `stopped`, and M100 fixes it.
 - Pins fix the source, not the build: base images, `npm install` and `apk` float. A red regression may come from upstream.
+- **The first board** (run 48527862309): 8 of 8 measured, 1 rolled back, after an `init` that had failed. The control passed. whoami is the only `init` that passed.
 - The board does not show that plain `init` refuses a toolchain image, nor that `up` needs a token with a GitHub `origin`. Both are handed to M100 here.
-- Not verified until the first run: the fault stage on podman with `scratch` and distroless, and short image names through podman's API.
+- The fault stage works on podman with `scratch` (whoami, run 48495690933) and on a Debian image. Distroless is not verified: go-httpbin stops at `init`.
 - GitHub disables a schedule after 60 days without activity in a public repository.
 - Golden rule: `./go demo` is untouched. No key, no GCP account.
 

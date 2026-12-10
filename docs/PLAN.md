@@ -1396,8 +1396,14 @@ Oggi il wrapper si installa con un `curl` e il light tier con `uv tool install l
 #### Dopo la 1.0: repository veri (M98–M100)
 
 - **`M98` — Il canary dal wrapper, dal vivo** ([ADR 0140](adr/0140-wrapper-canary-from-the-users-repo.md)). `lights-out release` costruisce, firma e pubblica l'HEAD committato quando il suo tag manca, e rifiuta di rilasciare come canary lo stable che `up` ha pubblicato (senza kill switch). Il job `wrapper-canary` in `stranger.yml` parte da `workloads/plain` come repository a sé, senza il clone: install, init, up, lo stable rifiutato, un commit che rompe `/`, release, rollback automatico, smoke. **Fatto quando:** il job `wrapper-canary` di `stranger.yml` è verde sul branch di atterraggio entro 30 minuti (decisione dell'owner, 2026-12-06) e `./go demo` è verde sui runner.
-- **`M99`** — corpus di 5–10 repository OSS veri, settimanale su Actions, scoreboard pubblico in `docs/scoreboard/`. La shortlist va all'owner all'inizio di M99.
-- **`M100`** — correggere quello che M99 trova, a partire dai rifiuti di init.
+- **`M99` — Il corpus di repository veri** ([ADR 0142](adr/0142-real-repository-corpus-and-coverage-scoreboard.md)). Otto repository OSS fissati a un commit (`.github/real-repos.json`, scelti dall'owner il 2026-12-10), ogni lunedì su runner GitHub (`real-repos.yml`): init, up, smoke, un commit che risponde 500, rollback, con `workloads/plain` come controllo. Se init fallisce ma lascia una bozza, il run continua con quella, senza modifiche, e il tabellone segna init come fallito (decisione dell'owner). **Fatto quando:** il job `board` stampa `GO: real-repos — 8/8 measured, control rolled back, <n> rolled back`, i due file in `docs/scoreboard/` sono identici all'artifact di quel run e `./go ci` e `./go demo` sono verdi sui runner. *Primo tabellone, 2026-12-10* ([real-repos.md](scoreboard/real-repos.md), run 48527862309): 1 su 8 arriva al rollback, dopo un init fallito; init passa su 1 su 8.
+- **`M100`** — correggere quello che M99 ha trovato:
+  - `up` subito dopo `init --engine` su podman può fallire il push: il servizio podman già avviato non rilegge la voce `localhost:5050` (whoami).
+  - La porta: senza `EXPOSE` (podinfo) o con `EXPOSE $VARIABILE` (pypiserver) init scrive 8000, e `up` aspetta 180 s.
+  - Rifiuti di init: `go.sum` preteso anche senza dipendenze (go-httpbin), niente `uv.lock` (httpbin), sorgenti JavaScript nella radice (docker-http-https-echo).
+  - La baseline di mutation: l'immagine Maven della bozza Java non ha `python3`, che il runner richiede (swagger-petstore); `pytest` fuori dalle dipendenze che `uv run` installa (pypiserver); nessun test nel repository (uv-docker-example); più di 30 minuti (podinfo).
+  - Quando la build fallisce, `up` parla di porte occupate e non dell'errore (swagger-petstore, il cui Dockerfile vuole `target/` già costruito).
+  - Dal codice, non da un run: con un `origin` su GitHub `up` pretende `GITHUB_TOKEN`.
 
 ### Dopo
 
