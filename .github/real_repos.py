@@ -233,10 +233,16 @@ class Host:
             log.write(f"--- exit {proc.returncode}, {seconds:.0f}s{', out of time' if timed_out else ''}\n\n")
         return Answer(proc.returncode, texts[0], texts[1], seconds, timed_out)
 
-    def remove_containers(self) -> None:
-        ids = subprocess.run(["podman", "ps", "-aq"], capture_output=True, text=True, check=True).stdout.split()
-        if ids:
-            subprocess.run(["podman", "rm", "-f", "-t", "0", *ids], capture_output=True, check=True)
+    def remove_containers(self, tries: int = 30) -> None:
+        """Until none is left: a --rm container that is already stopping makes
+        podman rm fail, and is gone a moment later."""
+        for _ in range(tries):
+            ids = subprocess.run(["podman", "ps", "-aq"], capture_output=True, text=True, check=True).stdout.split()
+            if not ids:
+                return
+            subprocess.run(["podman", "rm", "-f", "-t", "0", *ids], capture_output=True, check=False)
+            time.sleep(1)
+        raise Unmeasured("init's containers could not be removed")
 
     def canary_weight(self) -> int:
         with urllib.request.urlopen("http://localhost:9901/runtime", timeout=5) as answer:  # nosec B310 - fixed local URL

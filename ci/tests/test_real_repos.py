@@ -22,6 +22,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -862,6 +863,40 @@ class WorkflowTest(unittest.TestCase):
         self.assertTrue(runs)
         for run in runs:
             self.assertNotIn("${{", run)
+
+
+# --- init's containers, after it runs out of time (§9) --------------------
+
+
+class RemoveContainersTest(unittest.TestCase):
+    """A fake podman: `rm` fails as it does on a container that is already
+    stopping (real-repos run 48495690933, podinfo), and the container is
+    gone `LINGER` listings later."""
+
+    PODMAN = """#!/bin/sh
+d=$(dirname "$0")
+case "$1" in
+  ps) n=$(($(cat "$d/n") + 1)); echo "$n" > "$d/n"; [ "$n" -gt "$LINGER" ] || echo f2256158da06 ;;
+  rm) exit 125 ;;
+esac
+"""
+
+    def remove(self, linger: int, tries: int) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "n").write_text("0", encoding="utf-8")
+            fake = Path(tmp, "podman")
+            fake.write_text(self.PODMAN, encoding="utf-8")
+            fake.chmod(0o755)
+            env = {"PATH": f"{tmp}:{os.environ['PATH']}", "LINGER": str(linger)}
+            with mock.patch.dict(os.environ, env), mock.patch.object(rr.time, "sleep"):
+                rr.Host(Path(tmp, "run.log")).remove_containers(tries)
+
+    def test_a_container_already_stopping_is_waited_for(self) -> None:
+        self.remove(linger=2, tries=5)
+
+    def test_one_that_never_goes_is_infrastructure_and_gives_no_row(self) -> None:
+        with self.assertRaises(rr.Unmeasured):
+            self.remove(linger=99, tries=3)
 
 
 # --- the command line -----------------------------------------------------
