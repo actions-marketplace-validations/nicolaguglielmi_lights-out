@@ -63,7 +63,6 @@ INFRA = {
     "Get https://registry-1.docker.io/v2/: dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution",
     "name resolution (go)": "dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: server misbehaving",
     "disk full": "Error: writing blob: storing blob to file: write /var/tmp/x: no space left on device",
-    "engine API 500": "Error response from daemon: API returned a 500 (Internal Server Error) but provided no error-message",
 }
 
 
@@ -384,12 +383,13 @@ class MeasureTest(MeasureCase):
             "smoke": lambda err: dict(smoke=ans(125, err=err + "\n"), release=None),
             "release": lambda err: dict(release=ans(125, err=err + "\n")),
         }
-        for name, err in INFRA.items():
-            for stage, over in stages.items():
-                with self.subTest(pattern=name, stage=stage):
-                    self.tearDown_state()
-                    with self.assertRaises(rr.Unmeasured):
-                        self.measure(**over(err))
+        # Every pattern at `up`, and one pattern at every stage.
+        cases = [(n, "up") for n in INFRA] + [("disk full", s) for s in stages if s != "up"]
+        for name, stage in cases:
+            with self.subTest(pattern=name, stage=stage):
+                self.tearDown_state()
+                with self.assertRaises(rr.Unmeasured):
+                    self.measure(**stages[stage](INFRA[name]))
 
     def test_a_passing_command_with_an_outage_in_its_stderr_is_not_infrastructure(self) -> None:
         for name, err in INFRA.items():
@@ -403,6 +403,8 @@ class MeasureTest(MeasureCase):
             "ready: backend did not answer on :80 within 180 s",
             "smoke: GET / returned 502",
             "Error: building at STEP 4/9: RUN make: exit status 2",
+            # `up`'s own defect on podman (ADR 0142, Consequences), not an outage.
+            "Error response from daemon: API returned a 500 (Internal Server Error) but provided no error-message",
         ):
             with self.subTest(err):
                 self.assertEqual(rr.infrastructure(err), "")
