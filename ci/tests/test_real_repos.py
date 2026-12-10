@@ -63,6 +63,7 @@ INFRA = {
     "Get https://registry-1.docker.io/v2/: dial tcp: lookup registry-1.docker.io: Temporary failure in name resolution",
     "name resolution (go)": "dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: server misbehaving",
     "disk full": "Error: writing blob: storing blob to file: write /var/tmp/x: no space left on device",
+    "engine API 500": "Error response from daemon: API returned a 500 (Internal Server Error) but provided no error-message",
 }
 
 
@@ -517,6 +518,10 @@ class ReasonTest(unittest.TestCase):
     def test_else_the_last_prefixed_stderr_line(self) -> None:
         err = "podman: pulling\nready: first\nsmoke: GET / answered 404\nsome trailing noise\n"
         self.assertEqual(rr.reason(1, "", err), "smoke: GET / answered 404")
+
+    def test_an_adapters_own_line_is_the_reason(self) -> None:
+        err = "lights-out: waiting for sqlite\npublish-zot: push lights-out-backend:sha-1 failed\nmake: *** [Makefile:438: up] Error 2\n"
+        self.assertEqual(rr.reason(1, "", err), "publish-zot: push lights-out-backend:sha-1 failed")
 
     def test_nothing_of_its_own_still_gives_one_line(self) -> None:
         got = rr.reason(3, "", "just noise\n")

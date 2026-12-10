@@ -51,7 +51,7 @@ A run that ended at the first failed `init` would therefore leave the plane unme
    - `stopped`: lights-out failed at `stage`. `line` is its own reason: the stdout `NO-GO:` line, else the last stderr line with a lights-out prefix;
    - `over-budget`: §9's budget ran out during `stage`. It counts as neither a pass nor a refusal, but it is shown, because a user would have waited too.
 
-   **Infrastructure gives no row.** That is any failure before the first `lights-out` command (podman, clone, image build, fetching the pin), a lost runner, or a failed command whose stderr matches a short closed list in the driver (registry rate limit, registry 5xx, name resolution, disk full), each with a test. That repository's job is then red and "re-run failed jobs" measures it again. A green job means measured, not passed. An outage the list misses shows up as `stopped`; the log is in the artifact, and a person reads the board before committing it (§7).
+   **Infrastructure gives no row.** That is any failure before the first `lights-out` command (podman, clone, image build, fetching the pin), a lost runner, or a failed command whose stderr matches a short closed list in the driver (registry rate limit, registry 5xx, name resolution, disk full, an engine API 500 with no message), each with a test. That repository's job is then red and "re-run failed jobs" measures it again. A green job means measured, not passed. An outage the list misses shows up as `stopped`; the log is in the artifact, and a person reads the board before committing it (§7).
 
 4. **The bad commit is one generic edit to the repository's own Dockerfile**, in the local copy. The stage the contract builds (`target:` in the drafted `compose.yaml`, else the last) is renamed, and a stage with its old name is inserted right after it:
 
@@ -108,6 +108,7 @@ A run that ended at the first failed `init` would therefore leave the plane unme
 - **The one that will hurt:** the first board may show `init` failing on most rows and few rollbacks. That is the finding, but it is a poor page to show.
 - A row that goes on after a failed `init` measures a path no document tells a user to take. The board says so.
 - The committed board is as old as its last commit. It carries its date and run; the weekly result is in the run's summary.
+- **The engine's empty 500 was added after it was seen.** On the same code, whoami rolled back in run 48495690933 and stopped at `up` in run 48513933640: podman answered the push to the plane's registry with a 500 and no message, and the registry's log shows no push request. It says nothing about whoami, so it gives no row. A user would see it too, and `publish.sh` does not retry: M100 should look at it, because the board now cannot show it.
 - Pins fix the source, not the build: base images, `npm install` and `apk` float. A red regression may come from upstream.
 - The board does not show that plain `init` refuses a toolchain image, nor that `up` needs a token with a GitHub `origin`. Both are handed to M100 here.
 - Not verified until the first run: the fault stage on podman with `scratch` and distroless, and short image names through podman's API.

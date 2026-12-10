@@ -60,9 +60,14 @@ INFRASTRUCTURE = {
     "registry 5xx": r"(?:unexpected HTTP status|unexpected status(?: code)?)[^\n]{0,200}?\b50[0234]\b",
     "name resolution": r"Temporary failure in name resolution|dial tcp: lookup [^\n]*(?:no such host|i/o timeout|server misbehaving)",
     "disk full": r"[Nn]o space left on device",
+    "engine API 500": r"API returned a 500 \(Internal Server Error\) but provided no error-message",
 }
-# The prefixes lights-out's own stderr lines carry.
-REASON = re.compile(r"(?:NO-GO|ready|smoke|lights-out|toolchain|init|mutation-baseline|publish|\[launchpad\])(?::| )")
+# The prefixes lights-out's own stderr lines carry; an adapter's script names itself
+# (publish-zot, deploy-envoy-canary).
+REASON = re.compile(
+    r"(?:(?:NO-GO|ready|smoke|lights-out|toolchain|init|mutation-baseline|attach"
+    r"|[a-z-]+-(?:zot|envoy-canary|gitea|flagd)): |\[launchpad\] )"
+)
 
 
 class Unmeasured(Exception):
