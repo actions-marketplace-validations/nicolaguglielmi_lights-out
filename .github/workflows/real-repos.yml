@@ -1,0 +1,125 @@
+name: real-repos
+
+# How far the wrapper gets on repositories we did not write (docs/adr/0142):
+# init, up, smoke, a bad commit and its automatic rollback on each pin of
+# .github/real-repos.json, plus workloads/plain as the control. The board job
+# renders docs/scoreboard/real-repos.*; a person commits it, no job writes to
+# the repository. GitHub-only (docs/adr/0039), and not a landing gate.
+#
+# These jobs build and run third-party code: GitHub-hosted runners only,
+# never on pull_request, no secret, no token in any step's environment.
+
+on:
+  schedule:
+    # Mondays, clear of nightly-github.yml (03:23) and corpus.yml (03:41).
+    - cron: '37 4 * * 1'
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - .github/real-repos.json
+      - .github/real_repos.py
+      - .github/workflows/real-repos.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-repos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    if: github.server_url == 'https://github.com'
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          set -eu
+          m=$(python3 .github/real_repos.py matrix)
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+
+  # Green means measured, not passed: the board says how far it got.
+  measure:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.list.outputs.matrix) }}
+    name: measure ${{ matrix.name }}
+    env:
+      LIGHTS_OUT_IMAGE: localhost/lights-out:dev
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install podman and enable its API socket
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q podman
+          systemctl --user enable --now podman.socket
+      - name: uv at the workbench's pin
+        run: |
+          set -eu
+          v=$(sed -n 's/^ARG UV_VERSION=//p' workbench/Containerfile)
+          sha=$(sed -n 's/^ARG UV_SHA256_AMD64=//p' workbench/Containerfile)
+          mkdir -p "$RUNNER_TEMP/bin"
+          sh workbench/fetch.sh "https://github.com/astral-sh/uv/releases/download/$v/uv-x86_64-unknown-linux-gnu.tar.gz" "$sha" "$RUNNER_TEMP/uv.tar.gz"
+          tar -xzf "$RUNNER_TEMP/uv.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: The wheel and the full image, built from this commit (not on the clock)
+        run: |
+          set -eu
+          uv build --out-dir "$RUNNER_TEMP/dist"
+          ./go package
+          uv tool install --from "$RUNNER_TEMP"/dist/lights_out_gates-*.whl lights-out-gates
+          uv tool dir --bin >> "$GITHUB_PATH"
+      - name: init, up, smoke, a bad commit, its rollback
+        env:
+          NAME: ${{ matrix.name }}
+        run: python3 .github/real_repos.py measure "$NAME" --work "$RUNNER_TEMP/code" --out "$RUNNER_TEMP/row"
+      - if: always()
+        name: The plane's logs, in the artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/row"
+          podman ps -a --format '{{.Names}} {{.Status}}' > "$RUNNER_TEMP/row/containers.log" 2>&1 || true
+          for c in $(podman ps -a --format '{{.Names}}'); do
+            { echo "== $c"; podman logs --tail 100 "$c"; } >> "$RUNNER_TEMP/row/containers.log" 2>&1 || true
+          done
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: row-${{ matrix.slug }}
+          path: ${{ runner.temp }}/row
+          overwrite: true
+
+  board:
+    needs: [list, measure]
+    if: ${{ !cancelled() && needs.list.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: row-*
+          path: ${{ runner.temp }}/rows
+      - name: Merge the rows, render the board, compare it with the committed one
+        run: python3 .github/real_repos.py board --rows "$RUNNER_TEMP/rows" --out "$RUNNER_TEMP/board"
+      - if: always()
+        name: The board in the summary
+        run: cat "$RUNNER_TEMP/board/real-repos.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: real-repos-board
+          path: ${{ runner.temp }}/board
+          if-no-files-found: warn
+          overwrite: true

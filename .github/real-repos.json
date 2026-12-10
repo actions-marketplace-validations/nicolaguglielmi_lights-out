@@ -1,0 +1,53 @@
+{
+  "schema": "lights-out/real-repos-list/1",
+  "repositories": [
+    {
+      "repository": "traefik/whoami",
+      "commit": "1ce75d01b6978863647da42557a707a479da3a51",
+      "licence": "Apache-2.0",
+      "stack": "go"
+    },
+    {
+      "repository": "stefanprodan/podinfo",
+      "commit": "1846c91c241ceee4f026ebfd90120ceff269f287",
+      "licence": "Apache-2.0",
+      "stack": "go"
+    },
+    {
+      "repository": "mccutchen/go-httpbin",
+      "commit": "8b1bc1433750404fefd2a419cda3720d3088701b",
+      "licence": "MIT",
+      "stack": "go"
+    },
+    {
+      "repository": "astral-sh/uv-docker-example",
+      "commit": "593da3bb16d207d5d08038e53c0d0d6f615512d5",
+      "licence": "MIT or Apache-2.0",
+      "stack": "python"
+    },
+    {
+      "repository": "pypiserver/pypiserver",
+      "commit": "066bc8b39ae9dd8890302f10e5e0c62b07489419",
+      "licence": "MIT and zlib",
+      "stack": "python"
+    },
+    {
+      "repository": "psf/httpbin",
+      "commit": "f7b02ae1c6f760a26d08e0e080097e6c9b2cc923",
+      "licence": "MIT or ISC",
+      "stack": "python"
+    },
+    {
+      "repository": "mendhak/docker-http-https-echo",
+      "commit": "184fd2ab87a9dfbac4d25f1260f6028df855aead",
+      "licence": "MIT",
+      "stack": "javascript"
+    },
+    {
+      "repository": "swagger-api/swagger-petstore",
+      "commit": "5cb909fc7780bc708151bce0014939acba8b212a",
+      "licence": "Apache-2.0",
+      "stack": "java"
+    }
+  ]
+}
